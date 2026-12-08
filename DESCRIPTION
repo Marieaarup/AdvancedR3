@@ -6,10 +6,13 @@ Encoding: UTF-8
 URL: https://github.com/Marieaarup/AdvancedR3
 BugReports: https://github.com/Marieaarup/AdvancedR3/issues
 Imports: 
+    dplyr,
     fs,
     here,
     tarchetypes,
-    targets
+    targets,
+    tidyr,
+    tidyselect
 Suggests: 
     styler,
     usethis

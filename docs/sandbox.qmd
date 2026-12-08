@@ -31,3 +31,27 @@ cv_risk |>
     sd = sd
   )))
 ```
+
+```{r}
+#' Discriptive table
+#'
+#' @param data 
+#'
+#' @returns "A data.frame/tibble"
+
+create_table_descriptive_stats <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.numeric)) |>
+    tidyr::pivot_longer(tidyr::everything()) |>
+    dplyr::group_by(name) |>
+    dplyr::summarise(across(value, list(
+      mean = mean,
+      sd = sd
+  )))
+}
+
+
+
+create_table_descriptive_stats(targets::tar_read(cv_risk))
+```
+
