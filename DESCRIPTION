@@ -7,7 +7,8 @@ URL: https://github.com/Marieaarup/AdvancedR3
 BugReports: https://github.com/Marieaarup/AdvancedR3/issues
 Imports: 
     fs,
-    here
+    here,
+    targets
 Suggests: 
     styler,
     usethis
