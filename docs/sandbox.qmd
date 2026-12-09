@@ -108,7 +108,7 @@ transformed_data <- subsetted_data |>
     across(where(is.numeric), \(x) as.vector(scale(x)))
   )
 
-hist(subsetted_data$score2_10y)
+hist(transformed_data$score2_10y)
 ```
 
 ```{r}
@@ -128,7 +128,7 @@ fitted_model |>
 ```{r}
 #' General model for binomial logistic regression
 #'
-#' @param data transformed_data 
+#' @param data transformed_data
 #' @param model outcome_death ~ score2_10y
 #'
 #' @returns logistic regression results
@@ -148,4 +148,25 @@ fit_model <- function(data, model) {
 }
 
 fit_model(transformed_data, model)
+```
+
+```{r}
+data <- tar_read(cv_risk)
+
+#' Fit all models to a given data frame
+#'
+#' @param data The data frame to fit the model
+#'
+#' @returns A data frame with results from all models
+
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model = model)) |>
+    purrr::list_rbind()
+}
+
+fit_all_models()
 ```

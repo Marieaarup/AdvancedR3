@@ -12,6 +12,7 @@ Imports:
     ggplot2,
     here,
     knitr,
+    purrr,
     tarchetypes,
     targets,
     tidyr,
