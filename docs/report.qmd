@@ -26,3 +26,11 @@ cv_risk <- tar_read(cv_risk)
 tar_read(table_descriptive_stats) |> 
   knitr::kable()
 ```
+## Results: Counts of binary variables
+
+```{r}
+#| label: fig-counts
+#| fig-cap: "Plot of distributions"
+
+tar_read(plot_counts)
+```
