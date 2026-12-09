@@ -8,6 +8,7 @@ BugReports: https://github.com/Marieaarup/AdvancedR3/issues
 Imports: 
     dplyr,
     fs,
+    ggplot2,
     here,
     knitr,
     tarchetypes,

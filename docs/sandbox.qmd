@@ -35,7 +35,7 @@ cv_risk |>
 ```{r}
 #' Discriptive table
 #'
-#' @param data 
+#' @param data
 #'
 #' @returns "A data.frame/tibble"
 
@@ -47,11 +47,20 @@ create_table_descriptive_stats <- function(data) {
     dplyr::summarise(across(value, list(
       mean = mean,
       sd = sd
-  )))
+    )))
 }
-
 
 
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
 
+## Plots of count
+
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
+```
