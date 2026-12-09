@@ -75,7 +75,7 @@ create_plot_counts(targets::tar_read(cv_risk))
 ```{r}
 #' Function for plotting counts
 #'
-#' @param data cv_risk 
+#' @param data cv_risk
 #'
 #' @returns "A plot object"
 create_plot_counts <- function(data) {
@@ -90,4 +90,23 @@ create_plot_counts <- function(data) {
 create_plot_counts(cv_risk)
 
 create_plot_counts(targets::tar_read(cv_risk))
+```
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars(model)
+
+data <- cv_risk
+
+subsetted_data <- data |>
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
+
+hist(subsetted_data$score2_10y)
 ```
