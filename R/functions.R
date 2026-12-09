@@ -51,3 +51,24 @@ create_plot_counts <- function(data) {
       legend.position = "none"
     )
 }
+
+#' General model for binomial logistic regression
+#'
+#' @param data transformed_data
+#' @param model outcome_death ~ score2_10y
+#'
+#' @returns logistic regression results
+
+fit_model <- function(data, model) {
+  fitted_model <- stats::glm(
+    formula = model,
+    data = data,
+    family = stats::binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything()
+    )
+}
