@@ -4,7 +4,7 @@ author: "Your Name"
 format: html
 ---
 
-## Header 1
+## Report
 
 ```{r}
 #| label: setup
@@ -16,7 +16,13 @@ tar_config_set(store = here::here("_targets"))
 cv_risk <- tar_read(cv_risk)
 ```
 
-Can write normal text here.
+
+## Results: Basic stats table
 
 ```{r}
+#| label: tbl-basic-stats
+#| tbl-cap: "Basic descriptive statistics"
+
+tar_read(table_descriptive_stats) |> 
+  knitr::kable()
 ```
