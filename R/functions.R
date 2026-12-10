@@ -68,7 +68,7 @@ fit_model <- function(data, model) {
 
   fitted_model |>
     broom::tidy(exponentiate = TRUE) |>
-    mutate(
+    dplyr::mutate(
       model = deparse(model, width.cutoff = 200), .before = everything()
     )
 }
@@ -82,8 +82,19 @@ fit_model <- function(data, model) {
 fit_all_models <- function(data) {
   list(
     outcome_death ~ score2_10y,
-    outcome_death ~ ascvd_pce_10y
+    outcome_death ~ ascvd_pce_10y,
+    outcome_death ~ score2_10y + gender + age + alcohol_use + smoking,
+    outcome_death ~ ascvd_pce_10y + gender + age + alcohol_use + smoking,
+    outcome_any_cv_event ~ score2_10y,
+    outcome_any_cv_event ~ ascvd_pce_10y,
+    outcome_any_cv_event ~ score2_10y + gender + age + alcohol_use + smoking,
+    outcome_any_cv_event ~ ascvd_pce_10y + gender + age + alcohol_use + smoking
   ) |>
     purrr::map(\(model) fit_model(data, model = model)) |>
-    purrr::list_rbind()
+    purrr::list_rbind() |>
+    dplyr::mutate(
+      outcome = stringr::word(model, 1),
+      predictor = stringr::word(model, 3),
+      .before = tidyselect::everything()
+    )
 }

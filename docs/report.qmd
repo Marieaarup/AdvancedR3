@@ -23,7 +23,7 @@ cv_risk <- tar_read(cv_risk)
 #| label: tbl-basic-stats
 #| tbl-cap: "Basic descriptive statistics"
 
-tar_read(table_descriptive_stats) |> 
+tar_read(table_descriptive_stats) |>
   knitr::kable()
 ```
 ## Results: Counts of binary variables
@@ -33,4 +33,13 @@ tar_read(table_descriptive_stats) |>
 #| fig-cap: "Plot of distributions"
 
 tar_read(plot_counts)
+```
+
+## Results
+```{r}
+#| label: tbl-model-results
+#| tbl-cap: "Results of the logistical regression"
+
+tar_read(model_results) |>
+  knitr::kable()
 ```
